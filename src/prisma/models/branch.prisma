@@ -1,0 +1,18 @@
+// use prisma-8
+
+model Branch {
+  id        String   @id @onCreate(uuid())
+  name        String
+  code        String   @unique
+
+  phoneNumber String?
+  email       String?
+  address     String?
+
+  isActive    Boolean  @default(true)
+
+  users       User[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @onCreate(now()) @onUpdate(now())
+}

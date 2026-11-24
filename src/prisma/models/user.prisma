@@ -1,0 +1,22 @@
+// use prisma-8
+
+model User {
+  id        String   @id @onCreate(uuid())
+  name        String
+  email       String?  @unique
+  phoneNumber String   @unique
+  password    String
+
+  role        Role     @default(EMPLOYEE)
+
+  branchId    String?
+  branch      Branch?  @relation(fields: [branchId], references: [id])
+
+  isActive    Boolean  @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @onCreate(now()) @onUpdate(now())
+
+  @@index([branchId])
+  @@index([role])
+}
