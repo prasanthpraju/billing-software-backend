@@ -1,0 +1,122 @@
+[
+  {
+    "id": "column.public.User.resetTokenExpiry",
+    "label": "Add column \"resetTokenExpiry\" to \"User\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "resetTokenExpiry",
+        "table": "User"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"resetTokenExpiry\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "User",
+          "resetTokenExpiry"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"resetTokenExpiry\" on \"User\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"resetTokenExpiry\"",
+        "sql": "ALTER TABLE \"public\".\"User\" ADD COLUMN \"resetTokenExpiry\" timestamptz(3)"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"resetTokenExpiry\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "User",
+          "resetTokenExpiry"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"resetTokenExpiry\" on \"User\""
+        }
+      },
+      {
+        "description": "verify column \"resetTokenExpiry\" has type \"timestamp(3) with time zone\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "User",
+          "resetTokenExpiry",
+          "timestamp(3) with time zone"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.User.resetTokenHash",
+    "label": "Add column \"resetTokenHash\" to \"User\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "resetTokenHash",
+        "table": "User"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"resetTokenHash\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "User",
+          "resetTokenHash"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"resetTokenHash\" on \"User\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"resetTokenHash\"",
+        "sql": "ALTER TABLE \"public\".\"User\" ADD COLUMN \"resetTokenHash\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"resetTokenHash\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "User",
+          "resetTokenHash"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"resetTokenHash\" on \"User\""
+        }
+      },
+      {
+        "description": "verify column \"resetTokenHash\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "User",
+          "resetTokenHash",
+          "text"
+        ]
+      }
+    ]
+  }
+]

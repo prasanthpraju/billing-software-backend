@@ -1,11 +1,16 @@
+
 // use prisma-8
 
 model User {
-  id        String   @id @onCreate(uuid())
+  id          String   @id @onCreate(uuid())
   name        String
   email       String?  @unique
   phoneNumber String   @unique
   password    String
+
+  // Password reset fields
+  resetTokenHash   String?
+  resetTokenExpiry DateTime?
 
   role        Role     @default(EMPLOYEE)
 
@@ -14,8 +19,8 @@ model User {
 
   isActive    Boolean  @default(true)
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @onCreate(now()) @onUpdate(now())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @onCreate(now()) @onUpdate(now())
 
   @@index([branchId])
   @@index([role])

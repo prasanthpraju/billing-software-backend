@@ -1,7 +1,4 @@
-// use prisma-8
-
 enum Role {
-    OWNER
-    MANAGER
-    EMPOLYEE
+  OWNER
+  EMPLOYEE
 }
